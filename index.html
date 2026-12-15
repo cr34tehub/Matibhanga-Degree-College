@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matibhanga Degree College - Test Exam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blueberry: #4338ca;
+      --blueberry-dark: #1e1b4b;
+      --sky: #7dd3fc;
+      --sky-soft: #bae6fd;
+      --text: #e0f2fe;
+      --muted: #93c5fd;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Fredoka", "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(160deg, var(--blueberry-dark), #1e3a8a, #0c4a6e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text);
+    }
+
+    .card {
+      background: rgba(30, 27, 75, 0.6);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      max-width: 680px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .college {
+      display: inline-block;
+      padding: 6px 18px;
+      background: linear-gradient(90deg, var(--blueberry), #0284c7);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      margin: 16px 0 6px;
+      color: var(--sky);
+    }
+
+    .date {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      border-radius: 18px;
+      padding: 18px 8px;
+    }
+
+    .num {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--sky);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .bio {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(125, 211, 252, 0.25);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--sky);
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 1.7rem; }
+      .timer { grid-template-columns: repeat(2, 1fr); }
+      .num { font-size: 2.1rem; }
+      .card { padding: 28px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <span class="college">🏫 Matibhanga Degree College</span>
+    <h1>📝 Test Exam</h1>
+    <p class="date">📅 22 January 2027</p>
+
+    <div class="timer">
+      <div class="box"><div class="num" id="days">00</div><div class="label">DAYS</div></div>
+      <div class="box"><div class="num" id="hours">00</div><div class="label">HOURS</div></div>
+      <div class="box"><div class="num" id="minutes">00</div><div class="label">MINUTES</div></div>
+      <div class="box"><div class="num" id="seconds">00</div><div class="label">SECONDS</div></div>
+    </div>
+
+    <div class="bio">Discipline is mandatory :-)</div>
+  </div>
+
+  <script>
+    // Exam er date ar somoy: year, month (0 = January), day, hour, minute, second
+    const EXAM_DATE = new Date(2027, 0, 22, 9, 0, 0);
+
+    const el = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+    };
+
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const timer = setInterval(update, 1000);
+
+    function update() {
+      const diff = EXAM_DATE - new Date();
+
+      if (diff <= 0) {
+        el.days.textContent = el.hours.textContent = "00";
+        el.minutes.textContent = el.seconds.textContent = "00";
+        clearInterval(timer);
+        return;
+      }
+
+      const total = Math.floor(diff / 1000);
+      const days = Math.floor(total / 86400);
+
+      el.days.textContent = pad(days);
+      el.hours.textContent = pad(Math.floor((total % 86400) / 3600));
+      el.minutes.textContent = pad(Math.floor((total % 3600) / 60));
+      el.seconds.textContent = pad(total % 60);
+    }
+
+    update();
+  </script>
+</body>
+</html>
